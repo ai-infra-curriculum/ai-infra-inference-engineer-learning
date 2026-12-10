@@ -73,7 +73,7 @@ Wire up the signing hook end-to-end.
 
 - Pick a signing scheme (ed25519 for a simple key-pair, or Sigstore / cosign for keyless signing with OIDC — both are acceptable; document choice).
 - Generate or acquire the signing key (do not use a production key).
-- Compute `sha256_of_manifest` by canonicalising the manifest (sorted keys, UTF-8, LF line endings) and hashing.
+- Compute `sha256_of_manifest` by canonicalising the manifest (sorted keys, UTF-8, LF line endings) and hashing. For a YAML manifest a reproducible emitter is `yaml.safe_dump(obj, sort_keys=True, default_flow_style=False)` with explicit LF normalisation; for a JSON manifest `json.dumps(obj, sort_keys=True, separators=(',', ':'), ensure_ascii=False)` is canonical enough. Pin the emitter choice in the schema so the verifier reproduces the same bytes.
 - Sign the hash. Write `artefact.sig` to the artefact root.
 - Record the signer identity, key fingerprint, and trust anchor in the manifest's `signing` block.
 
@@ -97,7 +97,7 @@ Document each drill with the command and the failure output.
 
 For every field in the contract schema, write one sentence: *what breaks if this field is missing or wrong?*
 
-Format as a table (field name, what breaks).
+Format as a table (field name, what breaks, impact category). Chapter 05 has a 9-row seed audit — extend it so every field in your schema from Artefact A has exactly one row, no field unaccounted for.
 
 For each row, categorise the impact:
 - **Catastrophic** (worker can't load; registry rejects; data loss).
@@ -105,7 +105,7 @@ For each row, categorise the impact:
 - **Compliance** (licence exposure; signing bypass).
 - **Cosmetic** (nice-to-have).
 
-Identify any fields rated **cosmetic**. Either defend why they're in the schema or delete them.
+Identify any fields rated **cosmetic**. Either defend why they're in the schema or delete them. If two fields produce the same "what breaks" sentence, consolidate them — the contract is a minimal interface.
 
 ### Artefact E — Handoff dry run
 
