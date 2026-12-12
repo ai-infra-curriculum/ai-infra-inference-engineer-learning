@@ -39,7 +39,7 @@ Marketing SLA is a slogan. Contractual SLA is a document with a credit schedule.
 - **Marketing uptime.** The number on the vendor's homepage. Record it. It's useful only as a benchmark of the vendor's self-image.
 - **Contractual uptime commitment.** The number in the signed contract. Often lower than marketing. Insist on reading it before scoring.
 - **Credit schedule.** What the vendor pays if they breach. A typical schedule: 10 % credit for below-99.9 %, 25 % for below-99 %, 100 % for below-95 %. Credits are usually service-credit against the next period, not cash. Price this against your own downtime cost.
-- **Historical uptime.** The vendor's status page over the last 12–24 months. Count the incidents; measure the aggregate downtime; compute the achieved uptime against the committed. Vendors rarely hit their own marketing number over 24 months; some miss their contract number too. <!-- needs-research: historical uptime is the vendor's status-page evidence at the time of the eval; vendor status pages drift and incidents are sometimes retroactively reclassified. Capture a dated snapshot. -->
+- **Historical uptime.** The vendor's status page over the last 12–24 months, captured as a dated snapshot at eval time (status-page history drifts and incidents are sometimes retroactively reclassified). Count the incidents; measure the aggregate downtime; compute the achieved uptime against the committed. Vendors rarely hit their own marketing number over 24 months; some miss their contract number too.
 - **Incident response SLA.** First response time, update cadence during an incident, mitigation time. Named in the contract or disclosed on request.
 - **Support tiers and escalation path.** Named human contact vs. a ticket queue; direct-engineer access for critical incidents; shared Slack or dedicated channel for enterprise tiers. Who do you reach at 03:00 during a Sev-1.
 
@@ -64,7 +64,7 @@ Vendors quote price as `$ per 1M input tokens` and `$ per 1M output tokens` (plu
 - **Tier thresholds.** Many vendors have volume breakpoints — $X above 10M tokens / month, $X–10 % above 100M / month. Forecast your traffic and compute the effective rate at the forecasted tier.
 - **Minimums.** Monthly or annual commits that bill even if unused. For a workload that varies 5× between peak and off-peak, a high minimum is a steady tax.
 - **Overage behaviour.** If you exceed a tier, does the price step down for the overage (good), step up (bad), or stay flat (expected)? Does rate-limiting kick in instead (depends on your SLO).
-- **Renewal price history.** The number almost every eval misses. Ask the vendor sales lead for the price history of comparable customers' renewals, or infer from public pricing changes over the last 24 months. Promotional pricing at year 1 that reverts to list price at year 2 is a real-world pattern. <!-- needs-research: public pricing pages change frequently and promotional discounts are often off-list; the scorecard should attach dated screenshots or contract language at eval time. -->
+- **Renewal price history.** The number almost every eval misses. Ask the vendor sales lead for the price history of comparable customers' renewals, or infer from public pricing changes over the last 24 months. Attach dated screenshots of public pricing and the signed contract's pricing clause at eval time — public pricing pages change and promotional discounts are often off-list. Promotional pricing at year 1 that reverts to list price at year 2 is a real-world pattern.
 - **Cost of secondary features.** Fine-tuning host fees, adapter host fees, dedicated-instance fees for enterprise customers, logging retention fees, egress fees. Each is an optional add-on that becomes required if you use the feature.
 
 ### Scoring guidance
@@ -135,7 +135,7 @@ Exit cost is the vendor-eval axis that almost no one asks about at demo time and
 
 ### The rehearsed exit
 
-The score is strongest if you have actually rehearsed the exit path. A paper exit plan is a hypothesis; a tested exit plan is evidence. Chapter 01's quarterly cadence includes a "failover rehearsal" slot; wrapping the vendor-exit path into that rehearsal adds a weeks-of-work guarantee. <!-- needs-research: rehearsing a vendor exit requires coordination with the consumer tracks and a controlled rollback — plan it, don't stumble into it. -->
+The score is strongest if you have actually rehearsed the exit path. A paper exit plan is a hypothesis; a tested exit plan is evidence. Chapter 01's quarterly cadence includes a "failover rehearsal" slot; wrapping the vendor-exit path into that rehearsal adds a weeks-of-work guarantee — plan the rehearsal with the consumer tracks and a controlled rollback, don't stumble into it.
 
 ## Data boundary — who sees your prompts
 

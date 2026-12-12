@@ -81,15 +81,15 @@ Certifications matter in enterprise hiring exactly to the extent that they let a
 
 ### Load-bearing
 
-- **Kubernetes CKA (Certified Kubernetes Administrator).** The platform runs on Kubernetes in almost every enterprise inference team; CKA is the credential that proves day-two operation. Publisher: CNCF / Linux Foundation. <!-- needs-research: confirm the current CKA curriculum and exam format at <https://training.linuxfoundation.org/certification/certified-kubernetes-administrator-cka/>; revise the summary if the curriculum materially shifts. -->
+- **Kubernetes CKA (Certified Kubernetes Administrator).** The platform runs on Kubernetes in almost every enterprise inference team; CKA is the credential that proves day-two operation. Publisher: CNCF / Linux Foundation; the exam is a 2-hour performance-based test against a current Kubernetes release ([certification page](https://training.linuxfoundation.org/certification/certified-kubernetes-administrator-cka/)).
 - **Kubernetes CKAD (Certified Kubernetes Application Developer).** The companion credential for building workloads on Kubernetes. Less strictly required than CKA for a platform role, but valued where the inference engineer is building the serving stack rather than operating it.
 - **Cloud-provider ML certification** — one of:
-  - **AWS Certified Machine Learning — Specialty** (consumer of SageMaker / Bedrock / Inferentia). <!-- needs-research: AWS cert names and exam content revise annually — check <https://aws.amazon.com/certification/> at refresh time. -->
-  - **Google Cloud Professional Machine Learning Engineer** (Vertex AI, TPU). <!-- needs-research: <https://cloud.google.com/learn/certification/machine-learning-engineer>. -->
-  - **Microsoft Certified: Azure AI Engineer Associate** (Azure OpenAI Service, Azure ML). <!-- needs-research: <https://learn.microsoft.com/en-us/certifications/azure-ai-engineer/>. -->
+  - **AWS Certified Machine Learning Engineer — Associate** (consumer of SageMaker / Bedrock / Inferentia); this replaced the retired AWS Certified Machine Learning — Specialty in 2026. Check the current [AWS certification catalog](https://aws.amazon.com/certification/) at refresh time, since names and exam content revise.
+  - **Google Cloud Professional Machine Learning Engineer** (Vertex AI, TPU) — see the [certification page](https://cloud.google.com/learn/certification/machine-learning-engineer).
+  - **Microsoft's current Azure AI engineering credential** (Azure OpenAI Service / Azure AI Foundry, Azure ML) — the Azure AI Engineer Associate (AI-102) was retired in 2026 and replaced by the Azure AI App and Agent Developer Associate (AI-103); confirm the current credential on [Microsoft Learn credentials](https://learn.microsoft.com/en-us/credentials/) at refresh time.
   - Pick the one aligned with your organisation's primary cloud; a second is nice-to-have, not load-bearing.
 - **NVIDIA-DLI (Deep Learning Institute) certifications** — specifically the ones that touch inference deployment:
-  - Instructor-led or online courses on triton-inference-server, TensorRT-LLM, and performance optimisation. NVIDIA issues completion certificates and some have formal exam versions. <!-- needs-research: NVIDIA's DLI catalog is at <https://www.nvidia.com/en-us/training/> and the specific inference-aligned tracks rotate; confirm the inventory at refresh time. -->
+  - Instructor-led or online courses on the current NVIDIA inference stack (Triton Inference Server, TensorRT-LLM, Dynamo, NIM) and performance optimisation. NVIDIA issues completion certificates and some have formal exam versions. The specific inference-aligned tracks rotate; confirm the current inventory in the [DLI catalog](https://www.nvidia.com/en-us/training/) at refresh time.
   - Not strictly a certification in the CKA sense, but recognised in enterprise hiring where NVIDIA stack expertise is valued (which is most places).
 
 ### Supporting (not load-bearing, useful)
