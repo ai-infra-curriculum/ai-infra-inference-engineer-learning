@@ -8,8 +8,6 @@ In module 102 you met the block manager as "one of the five layers." In module 1
 
 PagedAttention — introduced in the vLLM paper (Kwon et al., SOSP 2023; see [`resources.md`](resources.md)) — is now the default KV layout across production engines. The *algorithm* is kernel-side; the specialist at [`ai-infra-performance-learning`](https://github.com/ai-infra-curriculum/ai-infra-performance-learning) owns its implementation. The *runtime object* — the block pool as a budget, the allocator as a service — is this chapter's subject.
 
-<!-- needs-research: block-manager class and function names in vLLM / SGLang / TRT-LLM rotate between releases. Verify against the exact engine version your fleet runs before quoting them in a runbook. -->
-
 ## The problem PagedAttention solves
 
 Before PagedAttention, a serving engine typically pre-allocated a contiguous KV buffer per sequence sized for the sequence's **maximum** possible length. Two consequences:

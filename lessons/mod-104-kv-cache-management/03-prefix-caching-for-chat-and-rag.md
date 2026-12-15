@@ -8,7 +8,7 @@ Chapter 02 established the mechanism. This chapter is the deployment. The audien
 
 Two workloads anchor the chapter: **chat** (shared system prompt + varying user turns + growing conversation state) and **RAG** (varying queries + retrieved-document prefix on hot documents). Both benefit from prefix caching. Both have failure modes if deployed carelessly.
 
-<!-- needs-research: the exact spelling of the prefix-caching flag ("--enable-prefix-caching" in vLLM; different name in SGLang; TRT-LLM uses a different config key again) rotates between releases. Verify against the version your fleet runs. -->
+Flag spellings at time of writing: vLLM — `--enable-prefix-caching` (on by default on the V1 engine; see [docs.vllm.ai](https://docs.vllm.ai/en/stable/features/automatic_prefix_caching/)); SGLang — RadixAttention is on by default, use `--disable-radix-cache` to turn it off; TRT-LLM — `enable_block_reuse` on `KvCacheConfig` (default `True`; see [nvidia.github.io/TensorRT-LLM](https://nvidia.github.io/TensorRT-LLM/latest/features/kvcache.html)). Flag names rotate between releases; verify against the version your fleet runs.
 
 ## The two workloads at a glance
 

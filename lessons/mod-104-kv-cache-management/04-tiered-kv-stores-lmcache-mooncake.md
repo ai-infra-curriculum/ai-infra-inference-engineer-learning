@@ -14,9 +14,7 @@ Prefix caching (chapters 02–03) retains KV in the GPU's HBM. HBM is the smalle
 
 The eviction policy becomes a **tiering policy**: which blocks go to which tier, when, and on what signal. The TTFT a request sees now depends on which tier its prefix matched. A hit in HBM is free; a hit in DRAM pays PCIe transfer; a hit in NVMe pays flash-read latency; a hit in a remote store pays network RTT. A miss pays full prefill.
 
-Two production systems anchor the chapter: **LMCache** (open source; see [`resources.md`](resources.md)) and **Mooncake** (Moonshot AI's disaggregated serving system with a KV store component; the paper is on arXiv). Both expose a similar abstraction: a tiered KV store with HBM / DRAM / disk tiers and policies for moving blocks between them.
-
-<!-- needs-research: LMCache and Mooncake are moving targets. Specific API shapes, which backends are supported, and which engines they integrate with change frequently. Verify integration status against the current version of your chosen engine. -->
+Two production systems anchor the chapter: **LMCache** (open source; integrates with vLLM 0.20.0+ via `LMCacheConnectorV1` / `LMCacheMPConnector` — see [docs.lmcache.ai](https://docs.lmcache.ai/getting_started/compatibility.html)) and **Mooncake** (Moonshot AI's disaggregated serving system; the paper is on arXiv and both the Transfer Engine and Mooncake Store are open-sourced at [github.com/kvcache-ai/Mooncake](https://github.com/kvcache-ai/Mooncake)). Both expose a similar abstraction: a tiered KV store with HBM / DRAM / disk tiers and policies for moving blocks between them. API shapes, supported backends, and engine integrations change frequently; verify against the current version of your chosen engine.
 
 ## The three tiers in operator terms
 
@@ -199,9 +197,7 @@ Mooncake (Moonshot AI's serving architecture; paper on arXiv — see [`resources
 - **Chunked prefill-decode disaggregation.** Prefill workers write KV to the store; decode workers read from it. This mirrors the DistServe / Splitwise topologies (module 107); Mooncake's contribution is the explicit, well-designed cache layer.
 - **Tiered storage with cross-node coherence.** DRAM + NVMe + network transports; a block can be fetched from any peer.
 
-Mooncake is less of a drop-in product (as of writing) and more of a *reference architecture* for building tiered KV at fleet scale. If you are building a disaggregated serving stack from scratch, the paper is required reading. If you are deploying vLLM-with-LMCache, Mooncake is background.
-
-<!-- needs-research: Mooncake's open-source status and integration with mainline engines is evolving. Verify the current state of upstream integration before committing architectural work. -->
+Mooncake is less of a drop-in product and more of a *reference architecture* for building tiered KV at fleet scale, though its Transfer Engine (open-sourced November 2024) and Mooncake Store (open-sourced March 2025) are usable components at [github.com/kvcache-ai/Mooncake](https://github.com/kvcache-ai/Mooncake). If you are building a disaggregated serving stack from scratch, the paper is required reading. If you are deploying vLLM-with-LMCache, Mooncake is background. Upstream integration is still evolving; verify the current state before committing architectural work.
 
 ## When *not* to deploy a tiered store
 

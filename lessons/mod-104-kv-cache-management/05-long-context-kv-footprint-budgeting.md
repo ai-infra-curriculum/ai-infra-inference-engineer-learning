@@ -16,7 +16,7 @@ This chapter is the arithmetic. By the end you can, in under five minutes with a
 
 The method is the same regardless of engine. The specific number of `num_gpu_blocks` your engine reports should match the arithmetic to within a few percent; if it does not, something unusual is happening (chapter 01 fragmentation details, or an unusual KV layout).
 
-<!-- needs-research: exact dtype choice for KV at FP8 varies by engine and version (E4M3 vs. E5M2 vs. mixed). Verify in your engine's docs; the arithmetic framework in this chapter is stable regardless of the choice. -->
+Note on FP8 KV dtypes: vLLM exposes both `fp8_e4m3` (higher precision, smaller dynamic range) and `fp8_e5m2` (wider range, lower precision) via `--kv-cache-dtype` ([docs.vllm.ai](https://docs.vllm.ai/en/latest/features/quantization/quantized_kvcache/)); other engines expose their own subset. Verify in your engine's docs — the arithmetic framework in this chapter is stable regardless of the specific FP8 variant.
 
 ## The per-token KV formula
 

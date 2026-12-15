@@ -10,7 +10,7 @@ The mechanism that lets tenant A's cached system prompt accelerate tenant B's re
 
 This is a multi-tenant serving problem, not a kernel problem. The algorithms are chapter 02's. The policy is this chapter's. The security-depth hand-off is to [`ai-infra-security-learning`](https://github.com/ai-infra-curriculum/ai-infra-security-learning).
 
-<!-- needs-research: tenant-namespacing primitives in prefix caching vary by engine. vLLM has evolving support; SGLang and TRT-LLM have different models. Verify the exact flag / API your engine version offers before relying on it. -->
+Tenant-namespacing primitives vary by engine. vLLM exposes a per-request `cache_salt` field that is mixed into the prefix-cache block hash — the documented mitigation for the cross-tenant prefix-cache timing side channel (CVE-2025-46570); see [docs.vllm.ai/en/stable/usage/security/](https://docs.vllm.ai/en/stable/usage/security/). SGLang and TRT-LLM expose different (and still-evolving) isolation models. Verify the exact flag / API your engine version offers before relying on it.
 
 ## The sharing opportunity
 

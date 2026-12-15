@@ -10,7 +10,7 @@ Chapter 01 treated the block pool as a per-sequence resource: each request got i
 
 By the end of this chapter you can walk the radix cache's lookup / insert / evict path, name the three cache-eviction choices, understand why *routing* matters as much as the cache data structure, and know when prefix caching helps vs. hurts.
 
-<!-- needs-research: prefix-cache implementation details differ substantively between SGLang (RadixAttention paper design), vLLM (automatic-prefix-caching, hash-based), and TRT-LLM (`enable_block_reuse`). Verify specific class names and flag defaults against the exact engine version you run. -->
+The three mainline engines each use a different implementation under the same "prefix cache" label: SGLang's RadixAttention keeps a token-sequence radix tree; vLLM's automatic prefix caching ([docs.vllm.ai](https://docs.vllm.ai/en/stable/features/automatic_prefix_caching/)) hashes block-aligned token sequences; TRT-LLM exposes `enable_block_reuse` on `KvCacheConfig` ([nvidia.github.io/TensorRT-LLM](https://nvidia.github.io/TensorRT-LLM/latest/features/kvcache.html)). Specific class names and flag defaults still rotate between releases — verify against the version you run.
 
 ## The problem prefix caching solves
 
