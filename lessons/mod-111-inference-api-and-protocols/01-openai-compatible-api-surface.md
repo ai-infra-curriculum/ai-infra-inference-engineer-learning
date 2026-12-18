@@ -103,9 +103,7 @@ The `data: [DONE]` sentinel is an OpenAI convention, not an SSE convention; the 
 
 ## The compliance-drift top ten
 
-Drift is the delta between what the OpenAI reference prose says and what a specific engine's implementation does. The following ten have been the reliable sources of client breakage. The exact set drifts with releases; the categories are stable.
-
-<!-- needs-research: specific parameter names and enum values drift across vLLM / SGLang / TRT-LLM releases. Verify the current behaviour against each engine's release notes and `/v1/chat/completions` reference before writing a shim. -->
+Drift is the delta between what the OpenAI reference prose says and what a specific engine's implementation does. The following ten have been the reliable sources of client breakage. The exact set drifts with releases; the categories are stable — verify the specific parameter names and enum values against each engine's release notes before writing a shim.
 
 ### 1. `max_tokens` vs. `max_completion_tokens`
 

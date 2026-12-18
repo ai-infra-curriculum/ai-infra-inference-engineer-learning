@@ -21,7 +21,7 @@ You will author an MCP server using the official SDK (or a hand-rolled JSON-RPC 
 - An OAuth 2.1 authorization server reachable from the MCP server. For local testing: a self-hosted [Keycloak](https://www.keycloak.org/) instance in Docker, or [ORY Hydra](https://www.ory.sh/hydra), or the hosted free tier of Auth0 / Okta. Even a hand-rolled token-issuer script is acceptable for proof-of-concept — the goal is to wire validation.
 - At least one MCP-aware client: Anthropic's Claude Desktop (for stdio transport) or a custom client script (for streamable HTTP).
 
-<!-- needs-research: MCP SDK APIs, the exact authorization draft section, and current transport semantics evolve. Verify against the pinned specification revision and SDK release before writing the server. -->
+Pin a specific [MCP specification revision](https://modelcontextprotocol.io/specification) and SDK release before you start; SDK APIs, the authorization framework, and the transport semantics evolve across revisions, so a server written against yesterday's draft may not interoperate with today's clients.
 
 ## Requirements
 

@@ -50,9 +50,7 @@ Three framing points before the modes:
 - Every property must appear in `required`.
 - `additionalProperties: false` is mandatory on every object.
 - The depth of nesting is bounded (OpenAI's limit as of writing is 5 levels; verify current).
-- Only `const`, `enum`, `type`, `properties`, `items`, `additionalProperties`, `required`, `anyOf` are supported in strict mode (and the exact support set drifts).
-
-<!-- needs-research: OpenAI's strict-mode subset of JSON Schema has evolved; verify the current support set against the structured outputs documentation. Engines that advertise OpenAI-compatible strict mode may support a different subset. -->
+- Only `const`, `enum`, `type`, `properties`, `items`, `additionalProperties`, `required`, `anyOf` are supported in strict mode (and the exact support set drifts; see the [supported-schemas section](https://developers.openai.com/api/docs/guides/structured-outputs#supported-schemas) of OpenAI's documentation for the current list). Engines that advertise OpenAI-compatible strict mode may support a different subset.
 
 A compliant strict-mode schema:
 
@@ -177,8 +175,6 @@ Three framing points:
 - **XGrammar generally has lower per-token overhead than Outlines**, especially for complex grammars, because mask computation is on-GPU. The actual delta depends on model size, grammar complexity, and hardware; benchmark on your fleet before deciding.
 - **XGrammar's grammar surface is EBNF-shaped and a strict superset of what JSON Schema expresses.** For a workload that already needs grammar enforcement (not just schema), XGrammar is the natural choice.
 - **Engine support is uneven.** vLLM supports both Outlines and XGrammar; SGLang supports its own regex/EBNF; TRT-LLM has its own path (verify against release). The choice of backend is partially an engine choice.
-
-<!-- needs-research: Outlines vs. XGrammar per-token overhead benchmarks are workload- and release-dependent. Measure against your pinned engine and representative schemas rather than citing a cross-fleet ratio. -->
 
 ## Full grammar — when schema isn't enough
 

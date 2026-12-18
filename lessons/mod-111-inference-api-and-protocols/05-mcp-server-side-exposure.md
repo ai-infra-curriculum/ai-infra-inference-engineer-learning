@@ -25,9 +25,7 @@ By the end of this chapter you can:
 The [MCP specification](https://modelcontextprotocol.io/specification) is JSON-RPC 2.0 over one of two transports:
 
 - **stdio** — for local MCP servers that run as subprocesses of the client (an IDE plugin, a desktop agent). The client spawns the server; messages flow over stdin/stdout.
-- **Streamable HTTP** — for remote MCP servers. The server exposes an HTTP endpoint; the client POSTs JSON-RPC requests; the server responds with JSON-RPC responses, optionally streaming server-to-client notifications via SSE on a single HTTP connection.
-
-<!-- needs-research: MCP transport semantics have evolved (early drafts used an SSE + POST pair; the current spec uses Streamable HTTP, a single endpoint that upgrades to SSE for server→client messages). Verify against the current specification revision before implementing. -->
+- **Streamable HTTP** — for remote MCP servers. The server exposes a single HTTP endpoint; the client POSTs JSON-RPC requests; the server responds either with a JSON object (`Content-Type: application/json`) or with a request-scoped SSE stream (`Content-Type: text/event-stream`) carrying server-to-client notifications followed by the final response (see the [Streamable HTTP transport binding](https://modelcontextprotocol.io/specification/2026-07-28/basic/transports/streamable-http) in the current spec revision; earlier revisions used an HTTP+SSE transport with a separate GET SSE endpoint, which has since been removed).
 
 The three capability kinds:
 

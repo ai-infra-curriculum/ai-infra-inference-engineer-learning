@@ -196,9 +196,7 @@ Or per-response, by setting `X-Accel-Buffering: no` on the response (nginx reads
 
 **Envoy** does not buffer responses by default and streams through once `response_headers_mode` is set to streaming; verify by inspecting the `envoy.filters.http.buffer` filter is not enabled on the route.
 
-**AWS ALB** buffers by default. Direct NLB or a Kubernetes `Service` of type `LoadBalancer` with session-affinity are the common alternatives for inference workloads; a CloudFront in front of ALB for inference streaming is usually wrong. Verify per-cloud; the specifics drift.
-
-<!-- needs-research: cloud-provider load-balancer streaming behaviour (ALB vs. NLB vs. GCP global LB vs. Azure Front Door) drifts across releases. Confirm against the provider's current docs for the streaming path. -->
+**AWS ALB** buffers by default. Direct NLB or a Kubernetes `Service` of type `LoadBalancer` with session-affinity are the common alternatives for inference workloads; a CloudFront in front of ALB for inference streaming is usually wrong. Load-balancer streaming behaviour across ALB / NLB / GCP global LB / Azure Front Door drifts across releases — confirm against the provider's current docs for the streaming path.
 
 ### 2. The ingress framework
 
