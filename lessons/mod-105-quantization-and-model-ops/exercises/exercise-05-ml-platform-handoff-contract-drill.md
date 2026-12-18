@@ -46,7 +46,7 @@ Schema deliverable:
 - Checked into a shared repo (not scattered across your laptop).
 - Versioned (`schema_version: "1.0"`).
 - Has example values and field descriptions for every field.
-- Has validation rules (regex for IDs, enum for enum fields, required-field markers).
+- Has validation rules: concrete regex for IDs (e.g. `^[a-z0-9][a-z0-9._/-]{1,254}[a-z0-9]$`, or the pattern your registry already enforces), enum for enum fields (`artefact_format` ∈ `{safetensors, gguf, trtllm-engine, onnx}`; `quantization.format` ∈ `{fp16, bf16, fp8, int8, int4, fp4, awq, gptq, smoothquant}`; `gate_result` ∈ `{pass, fail, escalate}`), required-field markers on every non-negotiable field from the chapter-05 list, and `format: date-time` (RFC 3339) on every timestamp.
 
 ### Artefact B — The filled-in manifest for one real artefact
 
@@ -58,7 +58,7 @@ Every field must be populated with real values from your actual artefact and exe
 - File manifest: computed by walking the artefact directory and SHA-256ing each file.
 - Model-card slice: from the base model's HF model card.
 - Quantisation config: from your exercise 01 / 02 recipe.
-- `config_hash_sha256`: computed by canonicalising the `quantization` subtree and hashing.
+- `config_hash_sha256`: computed by canonicalising only the `quantization` subtree (same emitter choice as Artefact C — sorted keys, UTF-8, LF line endings, no trailing whitespace) and SHA-256-hashing the resulting bytes. Include the calibration dataset's content hash in the subtree before hashing — if the dataset bytes drift under a stable `dataset_id`, the config hash must change (chapter 05's "common failure").
 - Lineage: from the environment manifest and the exercise 03 conversion log (where applicable).
 - Validation: from the exercise 04 gate output.
 - Compatibility: from the engine docs for the format you produced.
