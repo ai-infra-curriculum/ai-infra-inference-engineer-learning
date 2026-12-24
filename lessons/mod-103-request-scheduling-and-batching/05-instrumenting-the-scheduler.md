@@ -13,8 +13,6 @@ The job split with module 110:
 
 If you are the person who tunes `--max-num-batched-tokens`, you own the alerts in this chapter. If you are the person who sets the TTFT SLO policy for the organisation, that is module 110.
 
-<!-- needs-research: exact metric names, labels, and histogram-bucket defaults are engine-version dependent (vLLM has renamed and reshaped metrics across releases; SGLang and TRT-LLM have different naming entirely). Confirm the current spelling for your engine version; the axes below are stable, the strings are not. -->
-
 ## The minimum axis set
 
 Five axes. Every production scheduler needs all five. Each one is one of: a Prometheus counter, a Prometheus gauge, or a Prometheus histogram.

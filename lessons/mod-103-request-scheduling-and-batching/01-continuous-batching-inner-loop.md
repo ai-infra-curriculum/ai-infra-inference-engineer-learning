@@ -10,8 +10,6 @@ This chapter is that resolution. Every subsequent chapter in module 103 — chun
 
 The algorithms themselves — iteration-level batching ("continuous batching") from Orca (OSDI 2022), chunked prefill from SARATHI, PagedAttention block allocation from vLLM — are documented in the papers listed in [`resources.md`](resources.md). This chapter is the operator's reading of those algorithms, not a re-derivation.
 
-<!-- needs-research: specific class and function names in vLLM, SGLang, and TRT-LLM scheduler source rotate between releases. Verify names against the exact engine version your fleet runs before quoting them in a runbook. -->
-
 ## Request-level batching vs. iteration-level batching
 
 The thing most operators call "continuous batching" is more precisely **iteration-level batching**. The distinction is load-bearing.

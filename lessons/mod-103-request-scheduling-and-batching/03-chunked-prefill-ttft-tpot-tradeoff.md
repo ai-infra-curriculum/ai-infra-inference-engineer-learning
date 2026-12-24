@@ -8,7 +8,7 @@ Chapter 01 named the central scheduler pain: a long prefill scheduled naively in
 
 The feature is conceptually simple and operationally subtle. This chapter is the operator's version: when it helps, when it hurts, how to pick a chunk size, and how to tell when the default is wrong.
 
-The specific flag names and defaults rotate between engine releases. The *shape* of the knob is stable; the *name* is not. <!-- needs-research: vLLM has defaulted chunked prefill to on/off differently across releases, and the SGLang / TRT-LLM equivalents have different defaults and chunk-size semantics. Verify the current flag spelling and default against the engine version your fleet runs. -->
+The specific flag names and defaults rotate between engine releases. The *shape* of the knob is stable; the *name* is not.
 
 ## The problem chunked prefill solves
 

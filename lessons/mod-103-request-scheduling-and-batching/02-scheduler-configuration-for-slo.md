@@ -15,7 +15,7 @@ The method is deliberately boring:
 5. **Sweep** the two load-bearing knobs; plot the Pareto; pick a defensible point.
 6. **Codify** the config as a regression test and an alertable SLO.
 
-Tuning is a feedback loop, not a one-shot calculation. The numbers below (defaults, cost cliffs, typical values) are planning assumptions — verify against your engine version and your hardware. <!-- needs-research: specific flag defaults, metric names, and the exact iteration-time budget per hardware SKU rotate by engine version and GPU generation; the method in this chapter is stable, the numbers are not. -->
+Tuning is a feedback loop, not a one-shot calculation. The numbers below (defaults, cost cliffs, typical values) are planning assumptions — verify against your engine version and your hardware.
 
 ## Write down the workload shape
 

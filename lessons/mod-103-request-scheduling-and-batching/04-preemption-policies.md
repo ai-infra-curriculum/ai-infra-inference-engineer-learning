@@ -15,7 +15,7 @@ The policy decision has two dimensions:
 
 Both dimensions have real cost. Pick wrong and the SLO cliff is quick.
 
-As always: specific flag names, metric names, and policy sets rotate across engines and releases. The *shape* of the trade-off is stable. <!-- needs-research: vLLM's default preemption mode and metric spelling, SGLang's eviction policy, and TRT-LLM's `max_num_tokens_in_paged_kv_cache` / block-reuse semantics have shifted across releases. Confirm current defaults against the engine version your fleet runs. -->
+As always: specific flag names, metric names, and policy sets rotate across engines and releases. The *shape* of the trade-off is stable.
 
 ## When preemption fires
 
