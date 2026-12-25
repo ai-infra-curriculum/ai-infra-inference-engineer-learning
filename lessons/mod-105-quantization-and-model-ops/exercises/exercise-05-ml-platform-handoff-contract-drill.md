@@ -71,8 +71,8 @@ Attach the filled-in manifest to the artefact directory.
 
 Wire up the signing hook end-to-end.
 
-- Pick a signing scheme (ed25519 for a simple key-pair, or Sigstore / cosign for keyless signing with OIDC — both are acceptable; document choice).
-- Generate or acquire the signing key (do not use a production key).
+- Pick a signing scheme (ed25519 for a simple key-pair, or Sigstore / cosign for keyless signing with OIDC — both are acceptable; document choice). For ed25519: generate with `openssl genpkey -algorithm ED25519 -out signing_key.pem` and derive the public key with `openssl pkey -in signing_key.pem -pubout -out signing_pub.pem`. For cosign: run `cosign generate-key-pair` for a password-protected key pair, or `cosign sign-blob --yes --output-signature artefact.sig <manifest>` with an OIDC identity for the keyless path.
+- Generate or acquire the signing key (do not use a production key). Keep the private key outside the artefact directory and out of version control; record only the public key fingerprint (`openssl pkey -in signing_pub.pem -pubin -outform DER | sha256sum`, or `cosign public-key --key cosign.key | sha256sum`) in the manifest's `signing.key_fingerprint`.
 - Compute `sha256_of_manifest` by canonicalising the manifest (sorted keys, UTF-8, LF line endings) and hashing. For a YAML manifest a reproducible emitter is `yaml.safe_dump(obj, sort_keys=True, default_flow_style=False)` with explicit LF normalisation; for a JSON manifest `json.dumps(obj, sort_keys=True, separators=(',', ':'), ensure_ascii=False)` is canonical enough. Pin the emitter choice in the schema so the verifier reproduces the same bytes.
 - Sign the hash. Write `artefact.sig` to the artefact root.
 - Record the signer identity, key fingerprint, and trust anchor in the manifest's `signing` block.
@@ -124,11 +124,11 @@ Conduct the handoff:
 2. Walk through the schema with the peer; agree on any field clarifications.
 3. Demonstrate `verify.py` passing and the three failure drills.
 4. Walk through the missing-field audit; agree on any cosmetic deletions.
-5. Agree on the registry endpoint, how the peer promotes the artefact, and how rollback works.
-6. Agree on what happens if the artefact fails verification at serving-time load.
-7. Agree on the SLA for registry retrieval (how fast must the serving fleet be able to pull from the registry).
+5. Agree on the registry endpoint (stable URL or API handle), the promotion workflow (who calls what; what checks the registry runs on accept; whether promotion is reversible), and the rollback primitive (the concrete command or API call that promotes a prior version, a target rollback time in seconds per chapter 05's "O(seconds), not O(minutes)" requirement, and which role is authorised to invoke it).
+6. Agree on the serving-time verification-failure response: whether the worker aborts the load (chapter 05's default — "the worker does not serve an un-verifiable artefact"), falls back to the prior artefact, or escalates to oncall; whether the failure is logged with the failing-file path, the expected hash, and the recomputed hash; which peer owns the alert and the oncall runbook entry.
+7. Agree on the SLA for registry retrieval — pin two numbers: P99 manifest-fetch latency (chapter 05's "cheap preflight" — target sub-second for a single-file read) and P99 full-artefact pull throughput (GB/s or seconds-to-pull for this artefact's actual `total_size_bytes`). Both must be fast enough that a fleet-wide model swap under chapter 06 completes inside its planned window.
 
-Produce a one-page handoff summary document that captures the agreed-upon decisions, open items, and sign-off from both sides.
+Produce a one-page handoff summary document with these sections: *Artefact identity* (ID + `sha256_of_manifest`), *Schema version and repo link* (so both sides are reading the same Artefact A), *Verification demo outcome* (pass + the three failure drills, one line each), *Agreed decisions* (one bullet per step 5–7 above, each with the concrete number or command landed on), *Open items* (any field clarifications, cosmetic deletions, or SLA disagreements still outstanding, with an owner for each), *Sign-off* (both participants' names + date). Keep it to one page so future on-call can read it in under a minute during an incident.
 
 ## Starter guidance
 
