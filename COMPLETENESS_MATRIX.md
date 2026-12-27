@@ -2,7 +2,7 @@
 
 AI Infrastructure Curriculum · Level 35 · [learning](https://github.com/ai-infra-curriculum/ai-infra-inference-engineer-learning) · [solutions](https://github.com/ai-infra-curriculum/ai-infra-inference-engineer-solutions)
 
-_Generated 2026-12-20 by `aicg org completeness`._
+_Generated 2026-12-27 by `aicg org completeness`._
 
 **Overall: 100%**
 
@@ -17,9 +17,9 @@ _Generated 2026-12-20 by `aicg org completeness`._
 |---|---|---|---|---|---|---|
 | `mod-101-inference-engineering-position` | ✅ Complete | 15,726 | 5 | 5 | — | 5/5 |
 | `mod-102-inference-engine-internals` | ✅ Complete | 21,526 | 5 | 5 | — | 5/5 |
-| `mod-103-request-scheduling-and-batching` | ✅ Complete | 22,748 | 5 | 5 | — | 5/5 |
+| `mod-103-request-scheduling-and-batching` | ✅ Complete | 22,563 | 5 | 5 | — | 5/5 |
 | `mod-104-kv-cache-management` | ✅ Complete | 28,067 | 6 | 6 | — | 6/6 |
-| `mod-105-quantization-and-model-ops` | ✅ Complete | 28,447 | 6 | 5 | — | 5/5 |
+| `mod-105-quantization-and-model-ops` | ✅ Complete | 28,746 | 6 | 5 | — | 5/5 |
 | `mod-106-multi-model-and-adapter-serving` | ✅ Complete | 28,044 | 6 | 5 | — | 5/5 |
 | `mod-107-distributed-inference-topologies` | ✅ Complete | 26,874 | 7 | 2 | — | 2/2 |
 | `mod-108-speculative-decoding-ops` | ✅ Complete | 27,506 | 6 | 4 | — | 4/4 |
