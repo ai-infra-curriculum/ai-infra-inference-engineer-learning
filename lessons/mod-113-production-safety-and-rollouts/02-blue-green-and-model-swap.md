@@ -48,7 +48,7 @@ For `P = 70 × 10^9` and FP8 (`b = 1`): ~70 GB for weights. On an `8× H100 80GB
 
 For `P = 70 × 10^9` and FP16 (`b = 2`): ~140 GB for weights. On `H100 80GB` you need `TP ≥ 2` to hold even one copy; two copies at `TP=8` would exceed per-GPU HBM; you cannot dual-load. Drain-and-swap or full-fleet blue-green.
 
-<!-- needs-research: exact per-GPU HBM budget after engine, CUDA runtime, CUDA graphs, and NCCL communicator overhead varies substantially by engine release; always measure against your engine's reported `DCGM_FI_DEV_FB_USED` at steady state with headroom. -->
+These are envelope figures. The engine runtime, CUDA runtime, captured CUDA graphs, and NCCL communicators consume additional per-GPU HBM that varies by engine release, so size the plan against your engine's reported `DCGM_FI_DEV_FB_USED` at steady state and keep a safety margin.
 
 The output of this envelope is a *feasibility matrix* for your fleet:
 

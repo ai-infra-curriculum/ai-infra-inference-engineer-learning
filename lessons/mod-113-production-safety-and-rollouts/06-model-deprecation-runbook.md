@@ -92,7 +92,7 @@ A common shape for a production model:
 
 Pick the band; justify the number; name it in the announcement.
 
-<!-- needs-research: cross-check your fleet's chosen grace periods against the authoritative deprecation policies at https://platform.openai.com/docs/deprecations, https://docs.anthropic.com/en/docs/legacy-model-deprecations, and the Google Cloud / Vertex AI model-versioning docs. Industry norms shift; freshness matters. -->
+Cross-check against current provider commitments before you publish. As of late 2026, OpenAI commits to at least 6 months' notice for generally available models and 3 months for specialised variants ([OpenAI deprecations](https://developers.openai.com/api/docs/deprecations)); Anthropic commits to at least 60 days for publicly released models ([Claude model deprecations](https://platform.claude.com/docs/en/about-claude/model-deprecations)); and Vertex AI lists stable Gemini models for at least 12 months after release, with at least 45 days of notice for short-lived variants ([Vertex AI model versions and lifecycle](https://docs.cloud.google.com/vertex-ai/generative-ai/docs/learn/model-versions)). Industry norms drift, so recheck these pages when you set your own policy.
 
 ## The deprecation announcement
 

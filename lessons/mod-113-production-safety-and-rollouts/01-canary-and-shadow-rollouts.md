@@ -69,8 +69,6 @@ Two realities to anchor:
 - **The threshold is a product decision.** "Our cosine-similarity gate is 0.94" is not a math fact; it is a product promise about how different a response can be before the user notices. The eval peers (chapter 05) carry half of that decision; the inference engineer carries the SLO half.
 - **Use several scores, not one.** An embedding score with a refusal-rate gate and a schema-conformance gate catches different regressions. A single-score gate is a single-point-of-failure gate.
 
-<!-- needs-research: embedding-similarity thresholds vary by model-family and workload — defer absolute numbers to the eval peers and your own holdout data; chapter 05 formalises the hand-off. -->
-
 ### Response-diff emission shape
 
 For a shadow-traffic rollout, on every mirrored request:
@@ -169,7 +167,7 @@ Details:
 - `0.95` is the SLO target; the `14.4` and `6` are standard burn-rate ratios for the 1h and 6h windows against a 30-day SLO window (see SRE workbook).
 - `page-rollback` is routed to the rollback automation, not to a human first. Chapter 04 teaches what the human does in the subsequent incident.
 
-<!-- needs-research: exact Prometheus metric names (`ttft_seconds_bucket` here) are placeholders; the real labels and buckets come from module 110 chapter 03 and your pinned engine's exposition. Verify. -->
+The metric names above (`ttft_seconds_bucket`, `ttft_seconds_count`) are illustrative; substitute the exact labels and buckets your pinned engine exposes (module 110 chapter 03 covers that mapping).
 
 ## Smoke test and warm-up before the first percent
 
